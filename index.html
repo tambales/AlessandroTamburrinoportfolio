@@ -3,8 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Alessandro Tamburrino, visual e motion designer in Puglia: identità visive, packaging, motion graphics e video per i social.">
+<link rel="canonical" href="https://alessandrotamburrino.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Alessandro Tamburrino">
+<meta property="og:title" content="Alessandro Tamburrino — Visual &amp; Motion Designer">
+<meta property="og:description" content="Identità visive, packaging e video per brand che vogliono farsi riconoscere, da fermi e in movimento.">
+<meta property="og:url" content="https://alessandrotamburrino.com/">
+<meta property="og:image" content="https://alessandrotamburrino.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alessandro Tamburrino, visual e motion designer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
 <title>Alessandro Tamburrino — Visual & Motion Designer</title>
-<link rel="preload" href="fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
   :root{
@@ -1074,6 +1091,21 @@
   .project-tag.static, .project-tag.motion, .project-tag{ color:var(--ink) !important; border-color:var(--ink) !important; }
   @media (max-width:860px){ .hero-title{ font-size:18.5vw; } .hero-menu a{ font-size:13px !important; } .hero-menu{ gap:12px !important; } }
   @media (min-width:861px){ .hero-shape.orange{ right:calc(var(--gut) - 220px); } }
+  /* menu su telefono: pulsante fisso che compare dopo l'hero */
+  @media (max-width:860px){
+    .nav-toggle{ display:none; align-items:center; font-family:'Archivo',sans-serif; font-size:15px; font-weight:600; color:var(--ink);
+      background:var(--bg); border:1.5px solid currentColor; padding:7px 14px; margin-right:10px; }
+    header.site-nav.scrolled .nav-toggle, header.site-nav.menu-open .nav-toggle{ display:inline-flex; }
+    header.site-nav.menu-open nav.links{ display:flex; position:fixed; top:68px; left:0; right:0; flex-direction:column; gap:0;
+      background:var(--bg); padding:4px 24px 20px; border-bottom:1px solid var(--line); }
+    header.site-nav.menu-open nav.links a{ color:var(--ink) !important; font-size:24px; font-weight:700; padding:14px 0; border-top:1px solid var(--line); }
+    header.site-nav.menu-open{ background:var(--bg) !important; }
+  }
+  /* torna su: nella timeline, compare dopo l'hero */
+  .to-top{ flex:none; align-self:stretch; display:inline-flex; align-items:center; gap:6px; padding:0 16px; margin:0;
+    border:0; border-right:1px solid var(--line); background:var(--red); color:#fff; font-family:'Archivo',sans-serif; font-size:13px; font-weight:700; }
+  .to-top[hidden]{ display:none; }
+  .to-top:hover{ background:var(--ink); color:var(--bg); }
 </style>
 <script>
 (function(){
@@ -1088,14 +1120,15 @@
 
 
 <header class="site-nav">
-  <a class="logo-mark" href="#" aria-label="Alessandro Tamburrino — home"><img src="logo.png" alt="Alessandro Tamburrino" height="28" data-i="0" onerror="var L=['img/logo.png','logo.svg','logo.jpg','logo.jpeg','logo.webp','logo.PNG','logo.JPG','img/logo-svizzero.svg'],i=+this.dataset.i;if(i<L.length){this.dataset.i=i+1;this.src=L[i];}"></a>
+  <a class="logo-mark" href="#" aria-label="Alessandro Tamburrino — home"><img src="img/logo.png" alt="Alessandro Tamburrino" height="28" data-i="0" onerror="var L=['img/logo.png','logo.svg','logo.jpg','logo.jpeg','logo.webp','logo.PNG','logo.JPG','img/logo-svizzero.svg'],i=+this.dataset.i;if(i<L.length){this.dataset.i=i+1;this.src=L[i];}"></a>
   <div class="nav-right">
-    <nav class="links">
+    <nav class="links" id="siteLinks" aria-label="Menu principale">
       <a href="#work">Progetti</a>
       <a href="#about">Chi sono</a>
       <a href="#services">Servizi</a>
       <a href="#contact">Contatti</a>
     </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteLinks">Menu</button>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Passa al tema scuro" title="Tema chiaro / scuro">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
     </button>
@@ -1263,7 +1296,6 @@
       <h2 class="contact-title">Hai un progetto in mente?</h2>
       <p class="contact-lead">Raccontami cosa ti serve: ti rispondo entro due giorni lavorativi.</p>
       <a href="mailto:tamb.alessandro@gmail.com" class="contact-cta">Scrivimi una mail</a>
-      <a href="mailto:tamb.alessandro@gmail.com" class="contact-mail">tamb.alessandro@gmail.com</a>
       <div class="contact-links">
         <a href="https://instagram.com/alessandroddesign" target="_blank" rel="noopener">Instagram</a>
         <a href="https://linkedin.com/in/alessandrotamburrino" target="_blank" rel="noopener">LinkedIn</a>
@@ -1286,6 +1318,7 @@
 
 <!-- TIMELINE SCRUBBER -->
 <div class="timeline-scrubber">
+  <button type="button" class="to-top" id="toTop" aria-label="Torna all'inizio della pagina" hidden>↑ Inizio</button>
   <div class="scrubber-track">
     <div class="scrubber-ticks" id="ticks"></div>
     <div class="scrubber-fill" id="scrubberFill"></div>
@@ -1417,9 +1450,9 @@
     {
       slug: 'ps-barber',
       sub: 'Brand identity',
-      cover: 'PS1',
+      cover: 'img/PS1.webp',
       video: '',
-      images: ['PS2','PS3','PS4','PS5','PS6','PS7','PS8','PS9','PS10','PS11','PS12'],
+      images: ['img/PS2.webp','img/PS3.webp','img/PS4.webp','img/PS5.webp','img/PS6.webp'],
       title: 'PS Barber',
       client: 'PS Barber',
       type: 'static',
@@ -1433,9 +1466,9 @@
     {
       slug: 'farmacia-lasalvia',
       sub: 'Restyling logo',
-      cover: 'farm3.jpg',
+      cover: 'img/farm3.webp',
       video: '',
-      images: ['farm1','farm2','farm4','farm5','farm6','farm7','farm8','farm9','farm10','farm11','farm12'],
+      images: ['img/Farm1.webp','img/farm2.webp','img/farm4.webp','img/farm5.webp'],
       title: 'Farmacia Lasalvia',
       client: 'Farmacia Lasalvia',
       type: 'static',
@@ -1471,9 +1504,9 @@
     {
       slug: 'mozzarella-in-masseria',
       sub: 'Rebranding',
-      cover: 'mozz1',
+      cover: 'img/mozz1.webp',
       video: '',
-      images: ['mozz2','mozz3','mozz4','mozz5','mozz6','mozz7','mozz8','mozz9','mozz10','mozz11','mozz12'],
+      images: ['img/mozz2.webp','img/mozz3.webp','img/mozz4.webp','img/mozz5.webp','img/mozz6.webp','img/mozz7.webp','img/mozz8.webp','img/mozz9.webp','img/mozz10.webp'],
       title: 'Mozzarella in Masseria',
       client: 'Mozzarella in Masseria',
       type: 'static',
@@ -1487,9 +1520,9 @@
     {
       slug: 'new-sporting-mottola',
       sub: 'Social media contents',
-      cover: 'img/592097363_1377427487410231_1881665225876647045_n.jpg',
+      cover: 'img/592097363_1377427487410231_1881665225876647045_n.webp',
       videos: [{ src:'img/Newsporting.mp4', title:'New Sporting Mottola', year:'2024', kind:'Contenuti social' }],
-      images: ['img/592097363_1377427487410231_1881665225876647045_n.jpg','img/599927539_1384662050020108_5520116695345828633_n.jpg','img/863598585_1655414099611567_5858718029170674629_n.jpg','img/865391843_1655322469620730_6259190917269033851_n.jpg'],
+      images: ['img/592097363_1377427487410231_1881665225876647045_n.webp','img/599927539_1384662050020108_5520116695345828633_n.webp','img/863598585_1655414099611567_5858718029170674629_n.webp','img/865391843_1655322469620730_6259190917269033851_n.webp'],
       title: 'New Sporting Mottola',
       client: 'New Sporting Mottola — basket',
       type: 'both',
@@ -1503,9 +1536,9 @@
     {
       slug: 'ottica-nuzzi',
       sub: 'Grafica & social',
-      cover: '1.png',
+      cover: 'img/1.webp',
       video: '',
-      images: ['2.png', '3.png', '4.png', '5.png', '6.png', '7.png', '8.png', '9.png'],
+      images: ['img/2.webp','img/3.webp','img/4.webp','img/5.webp','img/6.webp','img/7.webp','img/8.webp','img/9.webp'],
       title: 'Ottica Nuzzi',
       client: 'Ottica Nuzzi',
       type: 'static',
@@ -1519,9 +1552,9 @@
     {
       slug: 'mastergroup-mg-food',
       sub: 'Packaging, mockup & visual',
-      cover: 'img/MG6.jpg',
+      cover: 'img/MG6.webp',
       video: '',
-      images: ['img/1708960000872.jpg','img/1708960001908.jpg','img/1708960002724.jpg','img/1708960003263.jpg','img/MG1.jpg','img/MG2.jpg','img/MG3.jpg','img/MG4.jpg','img/MG5.jpg'],
+      images: ['img/1708960000872.webp','img/1708960001908.webp','img/1708960002724.webp','img/1708960003263.webp','img/MG1.webp','img/MG2.webp','img/MG3.webp','img/MG4.webp','img/MG5.webp'],
       title: 'Mastergroup Italy / MG Food',
       client: 'Mastergroup Italy / MG Food',
       type: 'static',
@@ -1535,7 +1568,7 @@
     {
       slug: 'contenuti-social-media',
       sub: "Contenuti video social",
-      cover: 'img/aqp-cover.jpg',
+      cover: 'img/aqp-cover.webp',
       videos: [{ src:'img/aqp.mp4', title:'AQP', year:'2019', kind:'Presentazione servizi sito web' }],
       images: [],
       title: 'Contenuti per i social media',
@@ -1551,7 +1584,7 @@
     {
       slug: 'logo-animation',
       sub: 'Logo animation',
-      cover: 'img/covella-cover.jpg',
+      cover: 'img/covella-cover.webp',
       videos: [{ src:'img/Covella.mp4', title:'Pasticceria Covella', year:'2023', kind:'Logo reveal' }, { src:'img/pizzeria-ok.mp4', title:'Pizzeria Ok', year:'2024', kind:'Logo reveal' }],
       images: [],
       title: 'Logo Animation',
@@ -1926,6 +1959,30 @@
       render(ch.dataset.f);
     }));
     render('all');
+  })();
+
+  // menu su telefono
+  (function(){
+    const h = document.querySelector('header.site-nav'), btn = document.getElementById('navToggle');
+    if(!h || !btn) return;
+    const set = open => { h.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Chiudi' : 'Menu'; };
+    btn.addEventListener('click', () => set(!h.classList.contains('menu-open')));
+    document.querySelectorAll('#siteLinks a').forEach(a => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && h.classList.contains('menu-open')){ set(false); btn.focus(); } });
+    window.addEventListener('scroll', () => { if(window.scrollY <= 40 && h.classList.contains('menu-open')) set(false); }, { passive:true });
+  })();
+
+  // torna su
+  (function(){
+    const b = document.getElementById('toTop'); if(!b) return;
+    const upd = () => { b.hidden = window.scrollY < window.innerHeight * 0.8; };
+    b.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(location.hash.startsWith('#/progetto/')) window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' });
+      else { history.replaceState(null, '', location.pathname); window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' }); }
+      document.querySelector('.logo-mark')?.focus({ preventScroll:true });
+    });
+    window.addEventListener('scroll', upd, { passive:true }); upd();
   })();
 
   // tema chiaro / scuro: parte dal telefono, il pulsante permette di cambiare
