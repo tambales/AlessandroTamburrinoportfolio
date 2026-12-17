@@ -985,13 +985,13 @@
   .vid-facade-label{ font-weight:800; letter-spacing:-.03em; font-size:clamp(18px,2vw,24px); }
   .vid-facade-note{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.04em; color:#b8b5ad; max-width:420px; line-height:1.6; }
   .vid-facade-note a{ color:#f7f4ec; text-decoration:underline; }
-  /* scorciatoie alle categorie dei lavori (al posto del vecchio REC) */
-  .hero-cats{ position:absolute; top:120px; right:40px; z-index:2; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
-  .hero-cats a{ font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-    text-decoration:none; color:#111; background:#f7f4ec; border:2px solid #111; padding:9px 14px; transition:background .25s, color .25s; }
-  .hero-cats a:hover, .hero-cats a:focus-visible{ background:#111; color:#f7f4ec; }
-  .hero-cats a:focus-visible{ outline:3px solid #f7f4ec; outline-offset:2px; }
-  @media (max-width:860px){ .hero-cats{ top:108px; right:24px; } .hero-cats a{ font-size:11px; padding:8px 11px; } }
+  /* menu minimal nell'hero, solo su mobile (su desktop c'è già il menu in alto) */
+  .hero-menu{ display:none; }
+  @media (max-width:860px){
+    .hero-menu{ position:absolute; top:116px; right:24px; z-index:2; display:flex; flex-direction:column; align-items:flex-end; gap:16px; }
+    .hero-menu a{ font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#fff; text-decoration:none; }
+    .hero-menu a:focus-visible{ outline:2px solid #fff; outline-offset:4px; }
+  }
 </style>
 <script>
 (function(){
@@ -1029,9 +1029,10 @@
   <div class="hero-iris"></div>
   <div class="hero-shape orange"></div>
   <div class="hero-shape blue"></div>
-  <nav class="hero-cats" aria-label="Vai ai lavori per categoria">
-    <a href="#work" data-cat="static">Graphic design <span aria-hidden="true">↓</span></a>
-    <a href="#work" data-cat="motion">Motion <span aria-hidden="true">↓</span></a>
+  <nav class="hero-menu" aria-label="Menu">
+    <a href="#about">Chi sono</a>
+    <a href="#work">Progetti</a>
+    <a href="#contact">Contatti</a>
   </nav>
 
   <div class="hero-eyebrow eyebrow">Based in Puglia</div>
@@ -1252,15 +1253,6 @@
 
 <script>
   function pad(n){ return String(n).padStart(2,'0'); }
-
-  // scorciatoie hero: attivano il filtro e scorrono ai lavori
-  document.querySelectorAll('.hero-cats a').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    const chip = document.querySelector(`.wk-chip[data-f="${a.dataset.cat}"]`);
-    if(chip) chip.click();
-    const w = document.getElementById('work');
-    if(w) w.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  }));
 
   // Build tick marks for the scrubber
   const ticksWrap = document.getElementById('ticks');
@@ -1693,8 +1685,17 @@
   function handleRoute(){
     const hash = location.hash.replace('#', '');
     const match = hash.match(/^\/progetto\/(.+)$/);
-    if(match){ showProject(match[1]); }
-    else{ showHome(); }
+    if(match){ showProject(match[1]); return; }
+    // link alle sezioni della home (#about, #work, #contact...): scorri lì invece di tornare in cima
+    const target = hash && document.getElementById(hash);
+    if(target && pageHome.contains(target)){
+      const fromProject = pageProject.classList.contains('active');
+      if(fromProject) showHome();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: (fromProject || reduce) ? 'auto' : 'smooth', block: 'start' }));
+      return;
+    }
+    showHome();
   }
   window.addEventListener('hashchange', handleRoute);
 
