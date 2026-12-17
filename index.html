@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8158459-0780-4b53-ab51-903256de8bd51.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alessandro Tamburrino — Visual & Motion Designer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
   :root{
     --bg: #0a0a0a;
@@ -417,6 +415,7 @@
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
   }
   footer .eyebrow{ color: var(--muted-dim); }
+  footer .footer-link{ color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   /* ---------- TIMELINE SCRUBBER (signature element) ---------- */
   .timeline-scrubber{
@@ -517,6 +516,7 @@
     content:''; position:absolute; inset:0;
     background-image: radial-gradient(circle at 1px 1px, rgba(237,233,224,0.05) 1px, transparent 1px);
     background-size: 16px 16px;
+    pointer-events: none;
   }
   .media-play{
     position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
@@ -995,6 +995,15 @@
   html{ cursor: var(--cur-default); }
   a, button, [role="link"], [role="button"], summary, label{ cursor: var(--cur-hover); }
   input, textarea, [contenteditable]{ cursor: text; }
+  /* anteprima video esterni: niente richieste a YouTube/Vimeo finché non si clicca */
+  .vid-facade{ position:absolute; inset:0; width:100%; height:100%; border:0; padding:24px; background:#111; color:#f7f4ec;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; font:inherit; }
+  .vid-facade-play{ width:72px; height:72px; border-radius:50%; background:#e63312; position:relative; transition:transform .3s var(--ease); }
+  .vid-facade-play::after{ content:''; position:absolute; left:29px; top:22px; border-left:20px solid #fff; border-top:14px solid transparent; border-bottom:14px solid transparent; }
+  .vid-facade:hover .vid-facade-play, .vid-facade:focus-visible .vid-facade-play{ transform:scale(1.08); }
+  .vid-facade-label{ font-weight:800; letter-spacing:-.03em; font-size:clamp(18px,2vw,24px); }
+  .vid-facade-note{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.04em; color:#b8b5ad; max-width:420px; line-height:1.6; }
+  .vid-facade-note a{ color:#f7f4ec; text-decoration:underline; }
 </style>
 <script>
 (function(){
@@ -1227,8 +1236,8 @@
   </div>
   <div class="container">
     <footer>
-      <span class="eyebrow">© 2026 Alessandro Tamburrino — Puglia, Italia</span>
-      <span class="eyebrow">Visual &amp; Motion Design</span>
+      <span class="eyebrow">© 2026 Alessandro Tamburrino — P.IVA 03445410735 — Puglia, Italia</span>
+      <span class="eyebrow"><a href="privacy.html" class="footer-link">Privacy e cookie</a> · Visual &amp; Motion Design</span>
     </footer>
   </div>
 </section>
@@ -1507,12 +1516,29 @@
   }
   function videoEmbed(url){
     if(/\.mp4(\?.*)?$/i.test(url)) return `<video src="${url}" controls playsinline preload="metadata"></video>`;
+    // YouTube e Vimeo: il player esterno si carica solo dopo il clic (nessuna richiesta prima)
     let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
-    if(m) return `<iframe src="https://www.youtube.com/embed/${m[1]}" title="Video del progetto" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    if(m) return videoFacade('YouTube', `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1`);
     m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-    if(m) return `<iframe src="https://player.vimeo.com/video/${m[1]}" title="Video del progetto" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    if(m) return videoFacade('Vimeo', `https://player.vimeo.com/video/${m[1]}?autoplay=1&dnt=1`);
     return '';
   }
+  function videoFacade(host, src){
+    return `<button type="button" class="vid-facade" data-src="${src}" data-host="${host}">
+      <span class="vid-facade-play" aria-hidden="true"></span>
+      <span class="vid-facade-label">Guarda il video</span>
+      <span class="vid-facade-note">Il video è ospitato su ${host}: al clic il player viene caricato dai suoi server. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span>
+    </button>`;
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.vid-facade');
+    if(!b || e.target.closest('a')) return;
+    const f = document.createElement('iframe');
+    f.src = b.dataset.src; f.title = 'Video su ' + b.dataset.host;
+    f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+    b.replaceWith(f);
+  });
 
   // ---------- PROJECT PAGE RENDERING ----------
   let projLayout = 'split';

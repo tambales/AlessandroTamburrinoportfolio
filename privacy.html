@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy e cookie — Alessandro Tamburrino</title>
+<meta name="robots" content="noindex">
+<link href="fonts/fonts.css" rel="stylesheet">
+<script>
+(function(){
+  var t=null;
+  try{ t=localStorage.getItem('theme'); }catch(e){}
+  if(t!=='dark' && t!=='light'){ t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  :root{ --bg:#f1eee8; --text:#111; --muted:#4a4844; --line:rgba(17,17,17,.18); --red:#d42e0f; }
+  html[data-theme="dark"]{ --bg:#0e0e0e; --text:#f7f4ec; --muted:#b8b5ad; --line:rgba(247,244,236,.2); --red:#ff6a4d; color-scheme:dark; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.7; font-size:16px; }
+  .wrap{ max-width:760px; margin:0 auto; padding:56px 24px 120px; }
+  a{ color:inherit; text-underline-offset:3px; }
+  a:focus-visible{ outline:3px solid var(--red); outline-offset:3px; }
+  .back{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; }
+  .back:hover{ color:var(--red); }
+  h1{ font-weight:800; letter-spacing:-.04em; line-height:1; font-size:clamp(40px,7vw,72px); margin:48px 0 16px; }
+  .updated{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-bottom:32px; border-bottom:2px solid var(--text); }
+  h2{ font-weight:800; letter-spacing:-.03em; font-size:22px; margin:44px 0 12px; }
+  p, li{ color:var(--muted); }
+  p + p{ margin-top:12px; }
+  ul{ padding-left:20px; margin-top:10px; }
+  li + li{ margin-top:6px; }
+  strong{ color:var(--text); }
+  footer{ margin-top:64px; padding-top:24px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a href="index.html" class="back">← Torna al portfolio</a>
+
+  <h1>Privacy e cookie</h1>
+  <p class="updated">Ultimo aggiornamento: 17 dicembre 2026</p>
+
+  <h2>Chi è il titolare</h2>
+  <p><strong>Alessandro Tamburrino</strong>, Visual &amp; Motion Designer, P.IVA 03445410735, Puglia, Italia.<br>
+  Per qualsiasi richiesta sulla privacy: <a href="mailto:tamb.alessandro@gmail.com">tamb.alessandro@gmail.com</a></p>
+
+  <h2>In breve</h2>
+  <p>Questo è un sito portfolio. Non ci sono moduli, statistiche, pubblicità o cookie di profilazione. I font sono ospitati sul sito stesso. Gli unici dati che passano sono quelli tecnici necessari a mostrarti le pagine e quelli che decidi tu di inviarmi via mail.</p>
+
+  <h2>Dati di navigazione</h2>
+  <p>Il sito è ospitato su <strong>GitHub Pages</strong> (GitHub, Inc., USA). Come ogni server web, quando visiti una pagina riceve alcuni dati tecnici: indirizzo IP, tipo di browser, data e ora della richiesta. Servono solo a far funzionare il sito e a proteggerlo da abusi, e sono gestiti da GitHub secondo la sua <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa privacy</a>.</p>
+  <p>Base giuridica: legittimo interesse a rendere disponibile e sicuro il sito (art. 6.1.f GDPR). Il trasferimento verso gli USA avviene con le garanzie previste dal GDPR (Data Privacy Framework UE-USA o clausole contrattuali standard).</p>
+
+  <h2>Se mi scrivi</h2>
+  <p>Il pulsante "Parliamone" apre il tuo programma di posta. Se mi scrivi, tratto il tuo indirizzo email e quello che decidi di raccontarmi solo per risponderti e, se lavoriamo insieme, per preparare preventivi e gestire il progetto.</p>
+  <ul>
+    <li><strong>Base giuridica:</strong> risposta a una tua richiesta e misure precontrattuali (art. 6.1.b GDPR).</li>
+    <li><strong>Conservazione:</strong> il tempo necessario a risponderti. Se diventi cliente, i dati legati a fatture e documenti fiscali si conservano per i tempi previsti dalla legge (10 anni).</li>
+    <li>Non vendo né cedo i tuoi dati. La posta passa dal servizio email che uso (Gmail, Google).</li>
+  </ul>
+
+  <h2>Cookie e memoria del browser</h2>
+  <p>Il sito <strong>non usa cookie di profilazione né statistiche</strong>, quindi non serve un banner. Salva solo una preferenza tecnica nella memoria del browser (<em>localStorage</em>, voce <code>theme</code>): il tema chiaro o scuro che hai scelto. Resta sul tuo dispositivo, non viene inviata a nessuno e puoi cancellarla dalle impostazioni del browser.</p>
+
+  <h2>Video di YouTube e Vimeo</h2>
+  <p>Alcuni progetti mostrano video ospitati su <strong>YouTube</strong> (Google Ireland Ltd.) o <strong>Vimeo</strong> (Vimeo.com, Inc.). Prima del clic vedi solo un'anteprima e nessun dato viene inviato a questi servizi. Quando premi "Guarda il video", il player viene caricato dai loro server: da quel momento ricevono il tuo indirizzo IP e possono usare cookie secondo le loro regole. Uso la modalità con privacy avanzata di YouTube (youtube-nocookie.com) e l'opzione "do not track" di Vimeo.</p>
+  <p>Informative: <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">Google / YouTube</a> · <a href="https://vimeo.com/privacy" target="_blank" rel="noopener">Vimeo</a></p>
+
+  <h2>Link esterni</h2>
+  <p>I link a Instagram e LinkedIn sono semplici collegamenti: nessun loro contenuto viene caricato finché non li apri. Una volta sui loro siti valgono le loro informative.</p>
+
+  <h2>I tuoi diritti</h2>
+  <p>Puoi chiedermi in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso o opporti al trattamento (artt. 15–22 GDPR), scrivendo a <a href="mailto:tamb.alessandro@gmail.com">tamb.alessandro@gmail.com</a>. Se ritieni che i tuoi dati siano trattati in modo scorretto, puoi presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+  <footer>© 2026 Alessandro Tamburrino — P.IVA 03445410735</footer>
+</main>
+</body>
+</html>
