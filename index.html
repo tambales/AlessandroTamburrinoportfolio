@@ -151,23 +151,10 @@
   }
   .hero-shape.blue::after, .hero-shape.orange::after{ content:''; }
 
-  .rec-tag{
-    position: absolute; top: 32px; right: 40px;
-    display: flex; align-items: center; gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.1em;
-    color: var(--muted);
-  }
-  .rec-dot{
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--gold);
-    animation: pulse 1.6s ease-in-out infinite;
-  }
   @keyframes pulse{
     0%,100%{ opacity: 1; }
     50%{ opacity: 0.25; }
   }
-  #timecode{ font-variant-numeric: tabular-nums; color: var(--muted); }
 
   .hero-eyebrow{ margin-bottom: 28px; }
 
@@ -779,7 +766,6 @@
   .hero-shape.orange{ opacity:1; width:600px; height:600px; top:-170px; right:-150px; }
   .hero-shape.blue{ border-radius:0; width:100%; height:14px; left:0; right:auto; bottom:0; top:auto; background:#111; opacity:1; }
   .rec-tag, #timecode{ color:#fff; }
-  .rec-dot{ background:#fff; }
   .hero-role{ color:#111; font-weight:700; }
   .hero-tagline{ color:#111; }
   .hero-tagline em{ color:#fff; background:#111; }
@@ -837,8 +823,6 @@
   header.site-nav:not(.scrolled) nav.links a:hover{ color:#111; }
   body:has(#page-project.active) header.site-nav:not(.scrolled) nav.links a{ color:#111; }
 
-  /* il timecode REC non deve sovrapporsi al menu su desktop */
-  @media (min-width: 861px){ .rec-tag{ top: 86px; } }
 
   .type-static .work-type{ background:#fff; color:#111; }
 
@@ -910,8 +894,7 @@
     header.site-nav{ padding: 20px 24px; }
     nav.links{ display: none; }
     .hero{ padding: 120px 24px 90px; }
-    .rec-tag{ right: 24px; top: 24px; }
-    .about-grid{ grid-template-columns: 1fr; gap: 48px; }
+      .about-grid{ grid-template-columns: 1fr; gap: 48px; }
     .services-split{ grid-template-columns: 1fr; }
     .service-panel + .service-panel{ border-left: none; border-top: 1px solid var(--line); }
     .work-grid{ grid-template-columns: 1fr; }
@@ -978,13 +961,12 @@
   html[data-theme="dark"] .media-frame iframe, html[data-theme="dark"] .media-frame video{ background:#000; }
   html[data-theme="dark"] .pill.k{ background:#0e0e0e; color:#f1eee8; }
   html[data-theme="dark"] ::selection{ background:#e63312; color:#fff; }
-  @media (max-width:860px){ .nav-right{gap:0} .rec-tag{ top:74px !important; right:24px; } .theme-toggle{ width:34px; height:34px; } }
+  @media (max-width:860px){ .nav-right{gap:0} .theme-toggle{ width:34px; height:34px; } }
 
   .wip-banner{ position:absolute; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:center; gap:10px; min-height:34px; padding:6px 16px; background:#e63312; color:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:center; line-height:1.3; }
   .wip-dot{ width:7px; height:7px; border-radius:50%; background:#fff; flex:none; animation:wipblink 1.4s ease-in-out infinite; }
   @keyframes wipblink{ 50%{ opacity:.25 } }
   body:has(#page-home:not([style*="none"])) header.site-nav:not(.scrolled){ top:34px; }
-  .hero .rec-tag{ margin-top:34px; }
   @media (max-width:860px){ .wip-banner{ font-size:10px; } }
 
   /* puntatore stile strumenti di selezione: freccia nera (normale), freccia bianca (su link e pulsanti) */
@@ -1041,7 +1023,6 @@
   <div class="hero-iris"></div>
   <div class="hero-shape orange"></div>
   <div class="hero-shape blue"></div>
-  <div class="rec-tag"><span class="rec-dot"></span> REC <span id="timecode">00:00:00:00</span></div>
 
   <div class="hero-eyebrow eyebrow">Based in Puglia</div>
 
@@ -1260,23 +1241,7 @@
 </div>
 
 <script>
-  // Ambient REC timecode (elapsed time since page load)
-  const tcEl = document.getElementById('timecode');
-  const startTime = performance.now();
   function pad(n){ return String(n).padStart(2,'0'); }
-  function updateTimecode(){
-    const elapsed = performance.now() - startTime;
-    const totalSec = Math.floor(elapsed / 1000);
-    const h = Math.floor(totalSec / 3600);
-    const m = Math.floor((totalSec % 3600) / 60);
-    const s = totalSec % 60;
-    const f = Math.floor((elapsed % 1000) / (1000/24)); // 24fps-style frame counter
-    if(tcEl) tcEl.textContent = `${pad(h)}:${pad(m)}:${pad(s)}:${pad(f)}`;
-    requestAnimationFrame(updateTimecode);
-  }
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    requestAnimationFrame(updateTimecode);
-  }
 
   // Build tick marks for the scrubber
   const ticksWrap = document.getElementById('ticks');
