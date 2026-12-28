@@ -1193,6 +1193,8 @@
       { clipPath: `circle(${far}px at ${x}px ${y}px)` },
       { clipPath: `circle(${c.width / 2}px at ${x}px ${y}px)` }
     ], { duration: 900, easing: 'cubic-bezier(.7,0,.15,1)', fill: 'forwards' });
+    // stesso rosso sotto: sfumando alla fine il menu ricompare senza scatti
+    box.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 650, duration: 250, easing: 'linear', fill: 'forwards' });
     a.onfinish = end;
     setTimeout(end, 1200);
   }
