@@ -1057,8 +1057,26 @@
   .section-title .accent, .contact-title .accent{ color:inherit; }
   #about .section-title{ margin-bottom:28px; }
   .about-text p{ font-size:clamp(17px,1.5vw,20px); line-height:1.6; max-width:60ch; }
-  .clients-line{ padding:56px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .clients-line p{ font-weight:600; font-stretch:88%; letter-spacing:-0.015em; line-height:1.2; font-size:clamp(22px,2.6vw,36px); max-width:34ch; color:var(--ink); }
+  /* clienti: loghi bianchi che scorrono su una fascia scura */
+  .clients{ background:#111; color:#f3f2ee; padding:44px 0 52px; overflow:hidden; }
+  html[data-theme="dark"] .clients{ background:#1d1d1d; }
+  .clients-head{ display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:36px; }
+  .clients-head h2{ font-size:20px; font-weight:700; letter-spacing:-0.01em; line-height:1.2; }
+  .clients-pause{ background:none; border:1.5px solid currentColor; color:inherit; font-family:'Archivo',sans-serif; font-size:15px; font-weight:600; padding:11px 16px; min-width:92px; }
+  .clients-pause:hover{ background:#f3f2ee; color:#111; }
+  .clients-track{ display:flex; width:max-content; animation:scroll-left 45s linear infinite; }
+  .clients.paused .clients-track{ animation-play-state:paused; }
+  @media (hover:hover){ .clients-track:hover{ animation-play-state:paused; } }
+  .clients-set{ display:flex; align-items:center; justify-content:space-around; min-width:100vw; list-style:none; flex:none; }
+  .clients-set li{ flex:none; padding:0 clamp(28px,3.4vw,52px); }
+  .clients-set img{ display:block; width:auto; height:calc(var(--h) * 1px); }
+  .clients-name{ font-weight:800; font-stretch:88%; font-size:28px; letter-spacing:-0.02em; line-height:1; white-space:nowrap; }
+  @media (max-width:860px){ .clients{ padding:32px 0 40px; } .clients-head{ margin-bottom:28px; } .clients-set img{ height:calc(var(--h) * .8px); } .clients-name{ font-size:23px; } }
+  @media (prefers-reduced-motion: reduce){
+    .clients-track{ width:auto; animation:none !important; }
+    .clients-set{ flex:1; min-width:0; flex-wrap:wrap; justify-content:center; row-gap:36px; }
+    .clients-set[aria-hidden], .clients-pause{ display:none; }
+  }
   .process-num{ color:var(--muted-dim) !important; }
 
   /* CONTATTI */
@@ -1200,11 +1218,13 @@
 </section>
 
 <!-- CLIENTS -->
-<div class="clients-line">
-  <div class="container">
-    <p>Ho lavorato con Universal Music Italia, Master Group, Confcommercio Taranto, PS Barber, Ottica Nuzzi, Bar delle Poste e Top Driver.</p>
+<section class="clients" id="clients" aria-labelledby="clientsTitle">
+  <div class="container clients-head">
+    <h2 id="clientsTitle">Ho lavorato con</h2>
+    <button type="button" class="clients-pause" id="clientsPause">Pausa</button>
   </div>
-</div>
+  <div class="clients-track" id="clientsTrack"></div>
+</section>
 
 <!-- ABOUT -->
 <section id="about">
@@ -2023,6 +2043,34 @@
       render(ch.dataset.f);
     }));
     render('all');
+  })();
+
+  // =========================================================
+  // CLIENTI — loghi bianchi in scorrimento
+  //  logo: file bianco in img/clienti (meglio SVG); h: altezza in pixel, per bilanciare i loghi tra loro
+  //  senza logo compare il nome scritto: quando arriva il file basta aggiungere logo e h
+  // =========================================================
+  (function(){
+    const CLIENTS = [
+      { name:'Universal Music Italia', logo:'universal-music-group.svg', w:1550, k:575, h:78 },
+      { name:'PS Barber', logo:'ps-barber.svg', w:196, k:400, h:96 },
+      { name:'Master Group' },
+      { name:'Ottica Nuzzi', logo:'ottica-nuzzi.svg', w:600, k:400, h:76 },
+      { name:'Maila Costruzioni', logo:'maila-costruzioni.svg', w:295, k:400, h:100 },
+      { name:'Confcommercio Taranto' },
+      { name:'Farmacia Lasalvia', logo:'farmacia-lasalvia.svg', w:441, k:400, h:92 },
+      { name:'Bar delle Poste' },
+      { name:'Mozzarella in Masseria', logo:'mozzarella-in-masseria.svg', w:788, k:400, h:78 },
+      { name:'Top Driver' }
+    ];
+    const item = c => `<li>${c.logo
+      ? `<img src="img/clienti/${c.logo}" alt="${c.name}" width="${c.w}" height="${c.k}" style="--h:${c.h}">`
+      : `<span class="clients-name">${c.name}</span>`}</li>`;
+    const list = CLIENTS.map(item).join('');
+    document.getElementById('clientsTrack').innerHTML =
+      `<ul class="clients-set">${list}</ul><ul class="clients-set" aria-hidden="true">${list}</ul>`;
+    const box = document.getElementById('clients'), btn = document.getElementById('clientsPause');
+    btn.addEventListener('click', () => { btn.textContent = box.classList.toggle('paused') ? 'Riprendi' : 'Pausa'; });
   })();
 
   // menu su telefono
