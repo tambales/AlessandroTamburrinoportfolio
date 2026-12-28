@@ -569,8 +569,8 @@
   .layout-stack .project-gallery{ max-width:1000px; }
   /* pagina progetto: testo fisso a sinistra, foto che scorrono a destra */
   .split{ display:grid; grid-template-columns:1fr 1fr; gap:48px; max-width:1480px; margin:0 auto; padding:0 40px; }
-  .split-text{ position:sticky; top:84px; align-self:start; max-height:calc(100vh - 100px); overflow:auto; scrollbar-width:none; padding:56px 0 40px; }
-  .split-text::-webkit-scrollbar{ display:none; }
+  /* --split-top la calcola fitSplitText(): se il testo è più alto dello schermo scorre con la pagina fino alla fine e poi si ferma */
+  .split-text{ position:sticky; top:var(--split-top, 84px); align-self:start; margin-top:84px; padding:56px 0 40px; }
   .split-text .project-hero{ padding:0 0 36px; max-width:none; margin:0; }
   .split-text .project-title{ font-size:clamp(44px,5.4vw,84px); }
   .ov-label{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
@@ -588,6 +588,8 @@
   .split-media .project-gallery{ padding:0; max-width:none; }
   .split-media .gallery-masonry{ column-count:1; }
   .split-media .gallery-masonry img{ margin-bottom:12px; }
+  .split-media .gallery-masonry img:last-child{ margin-bottom:0; }
+  .split-media .split-lead:has(.video-stack) + .split-rest{ margin-top:36px; }
   .next-card{ display:block; cursor: var(--cur-hover); margin:90px 40px 120px; max-width:1400px; }
   @media (min-width:1480px){ .next-card{ margin-left:auto; margin-right:auto; } }
   .next-card .eyebrow{ margin-bottom:18px; }
@@ -598,9 +600,15 @@
   .next-thumb:has(img:not(.img-missing)) .next-ph{ display:none; }
   .next-card .project-next-title{ margin-top:16px; }
   @media (max-width:860px){
-    .split{ display:block; padding:0 24px; }
-    .split-text{ position:static; max-height:none; overflow:visible; padding:120px 0 24px; }
-    .split-media{ padding-top:0; }
+    /* telefono: titolo, prima immagine o video, testo, resto delle immagini */
+    .split{ display:flex; flex-direction:column; gap:0; padding:0 24px; }
+    .split-text, .split-media{ display:contents; }
+    .split-text .project-hero{ order:1; padding:120px 0 28px; }
+    .split-text .project-title{ margin-bottom:0; }
+    .split-lead{ order:2; margin-bottom:36px; }
+    .split-text .split-overview{ order:3; }
+    .split-text .project-body{ order:4; padding-bottom:24px; }
+    .split-rest{ order:5; }
     .next-card{ margin:60px 24px 110px; }
   }
   .video-stack{ display:flex; flex-direction:column; gap:48px; }
@@ -991,12 +999,17 @@
   /* anteprima video esterni: niente richieste a YouTube/Vimeo finché non si clicca */
   .vid-facade{ position:absolute; inset:0; width:100%; height:100%; border:0; padding:24px; background:#111; color:#f7f4ec;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; font:inherit; }
-  .vid-facade-play{ width:72px; height:72px; border-radius:50%; background:#d42e0f; position:relative; transition:transform .3s var(--ease); }
+  .vid-facade-play{ flex:none; width:72px; height:72px; border-radius:50%; background:#d42e0f; position:relative; transition:transform .3s var(--ease); }
   .vid-facade-play::after{ content:''; position:absolute; left:29px; top:22px; border-left:20px solid #fff; border-top:14px solid transparent; border-bottom:14px solid transparent; }
   .vid-facade:hover .vid-facade-play, .vid-facade:focus-visible .vid-facade-play{ transform:scale(1.08); }
   .vid-facade-label{ font-weight:800; letter-spacing:-.03em; font-size:clamp(18px,2vw,24px); }
   .vid-facade-note{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.04em; color:#b8b5ad; max-width:420px; line-height:1.6; }
   .vid-facade-note a{ color:#f7f4ec; text-decoration:underline; }
+  @media (max-width:860px){
+    .vid-facade{ padding:12px; gap:10px; }
+    .vid-facade-play{ width:48px; height:48px; }
+    .vid-facade-play::after{ left:18px; top:14px; border-left-width:15px; border-top-width:10px; border-bottom-width:10px; }
+  }
   /* menu minimal nell'hero, solo su mobile (su desktop c'è già il menu in alto) */
   .hero-menu{ display:none; }
   @media (max-width:860px){
@@ -1681,12 +1694,13 @@
       const meta = [v.year, v.kind].filter(Boolean).join(' · ');
       return (v.title || meta) ? `<div class="vid-cap">${v.title ? `<h4>${v.title}</h4>` : ''}${meta ? `<span class="mono">${meta}</span>` : ''}</div>` : '';
     };
-    const videoBlocks = vids.map(v => `<div class="vid-item">${vidCap(v)}${/\.mp4(\?.*)?$/i.test(v.src)
+    const videoItems = vids.map(v => `<div class="vid-item">${vidCap(v)}${/\.mp4(\?.*)?$/i.test(v.src)
       ? `<div class="media-frame is-image"><video class="media-img" src="${v.src}" autoplay muted loop playsinline controls preload="metadata"></video></div>`
-      : `<div class="media-frame">${videoEmbed(v.src)}</div>`}</div>`).join('');
+      : `<div class="media-frame">${videoEmbed(v.src)}</div>`}</div>`);
+    const videoStack = items => items.length ? `<div class="video-stack">${items.join('')}</div>` : '';
     let mediaBlock;
     if(vids.length){
-      mediaBlock = `<div class="video-stack">${videoBlocks}</div>`;
+      mediaBlock = videoStack(videoItems);
     }else if(p.cover){
       mediaBlock = `<div class="media-frame is-image">${imgTag(p.cover, p.title, 'media-img')}</div>`;
     }else{
@@ -1698,9 +1712,11 @@
       <div class="media-caption">// segnaposto: aggiungi cover o video a questo progetto</div>`;
     }
 
+    const imageItems = (p.images || []).map((src, i) => imgTag(src, p.title + ' — immagine ' + (i + 1)));
+    const masonry = items => items.length ? `<div class="gallery-masonry">${items.join('')}</div>` : '';
     let galleryHtml;
     if(p.images && p.images.length){
-      galleryHtml = `<div class="gallery-masonry">${p.images.map((src, i) => imgTag(src, p.title + ' — immagine ' + (i + 1))).join('')}</div>`;
+      galleryHtml = masonry(imageItems);
     }else if(vids.length){
       galleryHtml = '';
     }else{
@@ -1722,7 +1738,7 @@
         <h1 class="project-title reveal">${p.title}</h1>
       </div>`;
     const overview = `
-      <div class="reveal">
+      <div class="split-overview reveal">
         <p class="ov-text">${p.intro}</p>
         <div class="ov-rows">
           <div class="ov-row"><span>Cliente</span><span>${p.client}</span></div>
@@ -1736,8 +1752,12 @@
         <div class="project-body-block reveal"><h2 class="pb-head">Approccio</h2><p>${p.approach}</p></div>
         <div class="project-body-block reveal"><h2 class="pb-head">Risultato</h2><p>${p.result}</p></div>
       </div>`;
-    const media = `<div class="project-media reveal">${mediaBlock}</div>`;
-    const gallery = `<div class="project-gallery reveal">${galleryHtml}</div>`;
+    // il primo elemento (lead) è separato dal resto: su telefono va subito sotto il titolo
+    let lead, rest;
+    if(vids.length && imageItems.length){ lead = masonry(imageItems.slice(0, 1)); rest = [masonry(imageItems.slice(1)), mediaBlock]; }
+    else if(vids.length){ lead = videoStack(videoItems.slice(0, 1)); rest = [videoStack(videoItems.slice(1))]; }
+    else { lead = mediaBlock; rest = [galleryHtml]; }
+    const mediaHtml = [lead, ...rest].filter(Boolean).map((html, i) => `<div class="${i ? 'split-rest' : 'split-lead'}">${html}</div>`).join('');
     const nextThumb = nextProject.cover
       ? `<div class="next-thumb"><div class="next-ph"></div>${imgTag(nextProject.cover, nextProject.title)}</div>`
       : `<div class="next-thumb"><div class="next-ph"></div></div>`;
@@ -1747,7 +1767,7 @@
         ${nextThumb}
         <div class="project-next-title">${nextProject.title}</div>
       </div>`;
-    return `<div class="split"><aside class="split-text">${hero}${overview}${body}</aside><div class="split-media">${(vids.length && p.images && p.images.length) ? gallery + media : media + gallery}</div></div>${next}`;
+    return `<div class="split"><aside class="split-text">${hero}${overview}${body}</aside><div class="split-media">${mediaHtml}</div></div>${next}`;
   }
 
   // ---------- ROUTING ----------
@@ -1755,23 +1775,44 @@
   const pageProject = document.getElementById('page-project');
   const overlay = document.getElementById('transitionOverlay');
 
-  function showHome(){
+  // tornando da un progetto la home si riapre dov'era; i link del menu e il logo portano invece alla loro destinazione
+  history.scrollRestoration = 'manual';
+  let homeY = null, routed = false, menuNav = false;
+  document.addEventListener('click', e => {
+    if(!e.target.closest('a[href^="#"]')) return;
+    menuNav = true;
+    setTimeout(() => { menuNav = false; }, 300);
+  });
+
+  // colonna di testo del progetto: se non entra nello schermo si ferma quando ne è visibile la fine
+  function fitSplitText(){
+    const el = pageProject.querySelector('.split-text');
+    if(!el) return;
+    const bar = document.querySelector('.timeline-scrubber').offsetHeight;
+    el.style.setProperty('--split-top', Math.min(84, window.innerHeight - bar - el.offsetHeight) + 'px');
+  }
+  window.addEventListener('resize', fitSplitText);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitSplitText);
+
+  function showHome(y = 0){
     pageProject.classList.remove('active');
     pageProject.innerHTML = '';
     pageHome.style.display = '';
     document.title = 'Alessandro Tamburrino — Visual & Motion Designer';
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: y, behavior: 'instant' });
   }
 
   function showProject(slug){
     const p = PROJECTS.find(x => x.slug === slug);
     if(!p){ showHome(); return; }
+    if(routed && !pageProject.classList.contains('active')) homeY = window.scrollY;
     pageHome.style.display = 'none';
     pageProject.innerHTML = renderProject(p);
     pageProject.classList.toggle('layout-stack', projLayout==='stack');
     pageProject.classList.add('active');
     document.title = p.title + ' — Alessandro Tamburrino';
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    fitSplitText();
     initReveals(pageProject);
     bindProjectNav();
   }
@@ -1834,6 +1875,12 @@
     const hash = location.hash.replace('#', '');
     const match = hash.match(/^\/progetto\/(.+)$/);
     if(match){ showProject(match[1]); return; }
+    // indietro o "Torna al portfolio": stesso punto di prima, oppure i Progetti se si è arrivati da un link diretto
+    if(pageProject.classList.contains('active') && !menuNav){
+      showHome(homeY ?? 0);
+      if(homeY === null) document.getElementById('work').scrollIntoView({ behavior: 'instant' });
+      return;
+    }
     // link alle sezioni della home (#about, #work, #contact...): scorri lì invece di tornare in cima
     const target = hash && document.getElementById(hash);
     if(target && pageHome.contains(target)){
@@ -1861,6 +1908,7 @@
   });
 
   handleRoute(); // initial render based on URL hash
+  routed = true;
 
   // =========================================================
   // ANIMAZIONI EXTRA
