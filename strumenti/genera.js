@@ -164,6 +164,7 @@ ${main}
 ${scrubber}
 
 <script src="/js/sito.js"></script>
+<script async src="/js/conta.js" data-goatcounter="https://alessandrotamburrino.goatcounter.com/count"></script>
 </body>
 </html>
 `;
