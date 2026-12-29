@@ -299,7 +299,7 @@
     const upd = () => { b.hidden = window.scrollY < window.innerHeight * 0.8; };
     b.addEventListener('click', () => {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      history.replaceState(null, '', location.pathname);
+      history.replaceState(null, '', location.pathname + location.search);
       window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' });
       document.querySelector('.logo-mark')?.focus({ preventScroll:true });
     });
