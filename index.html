@@ -1155,12 +1155,14 @@
   if(t!=='dark' && t!=='light'){ t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
   document.documentElement.setAttribute('data-theme', t);
 })();
-// benvenuto: solo sulla home, una volta per visita, mai con "riduci movimento"
+// benvenuto: a ogni apertura o ricarica della home, non sui link diretti ai progetti.
+// con "riduci movimento" compare in versione ferma; l'indirizzo con ?benvenuto lo mostra sempre per intero
 (function(){
   var seen=false;
   // "visita" = 30 minuti: le schede del telefono restano aperte per giorni
   try{ seen=Date.now()-(+sessionStorage.getItem('welcomeAt')||0) < 18e5; }catch(e){}
-  if(!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches){ document.documentElement.classList.add('has-welcome'); }
+  try{ if(performance.getEntriesByType('navigation')[0].type==='reload') seen=false; }catch(e){}
+  if(/[?&]benvenuto\b/.test(location.search) || (!seen && location.hash.indexOf('#/')!==0)){ document.documentElement.classList.add('has-welcome'); }
 })();
 </script>
 </head>
@@ -1174,6 +1176,7 @@
   const root = document.documentElement, box = document.getElementById('welcome');
   if(!root.classList.contains('has-welcome')){ box.remove(); return; }
   const seen = () => { try{ sessionStorage.setItem('welcomeAt', Date.now()); }catch(e){} };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]benvenuto\b/.test(location.search);
   let done = false;
   // animazione disegnata dal browser, non un video: su iPhone il risparmio energetico blocca l'avvio dei video
   const frame = document.createElement('iframe');
@@ -1187,11 +1190,17 @@
     clearTimeout(timer);
     if(tl) tl.pause();
     removeEventListener('keydown', onKey);
-    box.classList.add('closing');
+    if(!still) box.classList.add('closing');
     const c = document.querySelector('.hero-shape.orange').getBoundingClientRect();
     const x = c.left + c.width / 2, y = c.top + c.height / 2;
     const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const end = () => { box.remove(); root.classList.remove('has-welcome'); };
+    // versione ferma, o cerchio fuori dallo schermo (link a una sezione): basta una dissolvenza
+    if(still || c.bottom <= 0 || !c.width){
+      box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = end;
+      setTimeout(end, 600);
+      return;
+    }
     box.animate([
       { clipPath: `circle(${far}px at ${x}px ${y}px)` },
       { clipPath: `circle(${c.width / 2}px at ${x}px ${y}px)` }
@@ -1219,6 +1228,7 @@
       if(done) return;
       tl = w.__timelines.main;
       clearTimeout(timer); timer = setTimeout(finish, 9000);
+      if(still){ tl.time(4.3); clearTimeout(timer); timer = setTimeout(skip, 2200); return; }
       tl.eventCallback('onComplete', () => { seen(); finish(); });
       tl.play(0);
     }).catch(finish);
